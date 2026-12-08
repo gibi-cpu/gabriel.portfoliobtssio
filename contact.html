@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact | Portfolio BTS SIO SISR</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500&family=Cormorant+Garamond:wght@600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="index.html" aria-label="Accueil">Gabriel<span>.</span></a>
+  <nav aria-label="Navigation principale">
+    <a href="index.html">Accueil</a><a href="competences.html">Tableau de synthèse E5</a><a href="certifications.html">Certifications</a><a href="projets.html">Projets</a><a href="experiences.html">Expériences</a><a href="veille.html">Veille</a>
+  </nav>
+  <a class="nav-cta active" href="contact.html" aria-current="page">Me contacter</a>
+</div></header>
+<main class="wrap">
+  <section class="contact-intro">
+    <p class="eyebrow">CONTACT</p>
+    <h1>Travaillons<br><em>ensemble</em></h1>
+    <p class="lead">Vous souhaitez échanger au sujet d’un stage, d’une alternance ou d’une opportunité en systèmes et réseaux ? N’hésitez pas à m’écrire.</p>
+  </section>
+  <section class="contact-content" aria-label="Coordonnées et formulaire de contact">
+    <div class="contact-details">
+      <p class="contact-copy">Étudiant en BTS SIO SISR, je suis à la recherche d’une opportunité dans le domaine de l’administration des systèmes et réseaux. Écrivez-moi pour en discuter. Je réponds généralement sous 24 à 48 heures.</p>
+      <div class="contact-links">
+        <a href="mailto:Gabrielmeulien92@gmail.com"><span aria-hidden="true">✉</span><span>Gabrielmeulien92@gmail.com</span><span aria-hidden="true">↗</span></a>
+        <a href="tel:0637981601"><span aria-hidden="true">☎</span><span>06 37 98 16 01</span><span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/gibi-cpu" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">⌘</span><span>GitHub</span><span aria-hidden="true">↗</span></a>
+        <p class="contact-location"><span aria-hidden="true">⌖</span><span>Colombes, France</span></p>
+      </div>
+      <aside class="availability" aria-label="Disponibilité">
+        <h2><span aria-hidden="true">✓</span> Disponibilité</h2>
+        <div class="availability-status">
+          <span class="availability-indicator" aria-hidden="true"></span>
+          <div>
+            <h3>Disponible</h3>
+            <p>Recherche stage / alternance — Rentrée 2027</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <form class="contact-form" id="contact-form">
+      <div class="form-row">
+        <label>Nom complet<input name="name" type="text" autocomplete="name" placeholder="Votre nom" required></label>
+        <label>Adresse e-mail<input name="email" type="email" autocomplete="email" placeholder="vous@exemple.fr" required></label>
+      </div>
+      <label>Entreprise / organisation <span class="optional">(facultatif)</span><input name="organization" type="text" autocomplete="organization" placeholder="Nom de votre entreprise"></label>
+      <label>Objet<input name="subject" type="text" placeholder="Proposition de stage, alternance..." required></label>
+      <label>Message<textarea name="message" rows="6" placeholder="Décrivez votre projet ou votre opportunité..." required></textarea></label>
+      <button class="btn main contact-submit" type="submit">Envoyer le message <span aria-hidden="true">➤</span></button>
+      <p class="form-note">Le bouton ouvrira votre application de messagerie pour envoyer le message.</p>
+      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+<footer><div class="wrap"><span>Portfolio BTS SIO option SISR. Gabriel Meulien, session 2027.</span><a class="btn alt footer-contact" href="contact.html">Me contacter</a></div></footer>
+<script>
+document.querySelector('#contact-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const data = new FormData(form);
+  const subject = encodeURIComponent(data.get('subject'));
+  const body = encodeURIComponent(
+    `Nom : ${data.get('name')}\nE-mail : ${data.get('email')}\nEntreprise : ${data.get('organization') || 'Non renseignée'}\n\n${data.get('message')}`
+  );
+  window.location.href = `mailto:Gabrielmeulien92@gmail.com?subject=${subject}&body=${body}`;
+  document.querySelector('#form-status').textContent = 'Votre application de messagerie devrait s’ouvrir avec le message prérempli.';
+});
+</script>
+<script src="site-animations.js"></script>
+</body>
+</html>
